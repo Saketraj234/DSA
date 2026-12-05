@@ -1,26 +1,20 @@
 /**
  * Problem: 3561. Resulting String After Adjacent Removals
  *
- * Given a string s consisting of lowercase English letters,
- * repeatedly remove the leftmost adjacent pair of characters
- * that are consecutive in the alphabet.
- *
- * Note: 'a' and 'z' are also considered consecutive.
- *
  * Approach:
- * We use Stack (StringBuilder).
+ * We use a Character Array as a Stack.
  *
- * Traverse the string character by character.
+ * Traverse the string from left to right.
  *
- * If the last character in the stack and current character
- * are consecutive, remove the last character.
+ * If the current character and stack top are consecutive,
+ * remove the stack top using top--.
  *
- * Otherwise, add the current character to the stack.
+ * Otherwise, push the current character into the stack.
  *
  * Consecutive condition:
- * Math.abs(a - b) == 1 || Math.abs(a - b) == 25
+ * diff == 1 || diff == 25
  *
- * Finally, return the remaining string.
+ * Finally, return the remaining characters.
  *
  * Time Complexity: O(n)
  * Space Complexity: O(n)
@@ -29,21 +23,26 @@
 class Solution {
     public String resultingString(String s) {
 
-        StringBuilder stack = new StringBuilder();
+        char[] stack = new char[s.length()];
+        int top = 0;
 
-        for (char c : s.toCharArray()) {
+        for (int i = 0; i < s.length(); i++) {
 
-            if (stack.length() > 0 &&
-                (Math.abs(stack.charAt(stack.length() - 1) - c) == 1 ||
-                 Math.abs(stack.charAt(stack.length() - 1) - c) == 25)) {
+            char c = s.charAt(i);
 
-                stack.deleteCharAt(stack.length() - 1);
+            if (top > 0) {
 
-            } else {
-                stack.append(c);
+                int diff = Math.abs(stack[top - 1] - c);
+
+                if (diff == 1 || diff == 25) {
+                    top--;
+                    continue;
+                }
             }
+
+            stack[top++] = c;
         }
 
-        return stack.toString();
+        return new String(stack, 0, top);
     }
 }
